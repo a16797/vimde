@@ -2,7 +2,7 @@
 %global deojedi_sc %(c=%{deojedi_lc}; echo ${c:0:7})
 
 %global deoplete_lc e5a47d4a2f0b2b6f568e708163e2354097e611c6
-%global deoplete_sc %(c=%{deojedi_lc}; echo ${c:0:7})
+%global deoplete_sc %(c=%{deoplete_lc}; echo ${c:0:7})
 
 %global hug_lc 93ae38792bc197c3bdffa2716ae493c67a5e7957
 %global hug_sc %(c=%{hug_lc}; echo ${c:0:7})
@@ -35,14 +35,12 @@
 %global yarp_sc %(c=%{yarp_lc}; echo ${c:0:7})
 
 %global vas_version 0.1.7
-%global deo_version 6.1
-
 %global vim_rg_version 1.0.3
 
 
 Name:           vimde
 Version:        2026.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Simple Development Environment based on Vim and tmux
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND WTFPL
 URL:            https://github.com/c4t3l/vimde
@@ -129,6 +127,8 @@ find . -type f \( -name "*.gitignore" \
   -o -name "*.flake8" \
   -o -name ".vintrc.yaml" \) -exec rm {} \;
 
+find . -type d -name "*.github" -exec rm -r {} +
+popd
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -182,6 +182,10 @@ cp -ar %{_builddir}/vim-ripgrep-%{vim_rg_version} %{buildroot}%{_datarootdir}/%{
 
 
 %changelog
+* Tue Nov 10 2026 Robby Callicotte <rcallicotte@fedoraproject.org> - 2026.1-2
+- Fix deoplete_lc mapping
+- Strip scm hidden files from bundles
+
 * Fri Oct 30 2026 Robby Callicotte <rcallicotte@fedoraproject.org> - 2026.1-1
 - Update to version 2026.1
 
