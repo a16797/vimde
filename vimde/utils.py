@@ -67,7 +67,22 @@ def copy_configs(app):
     app_global = pathlib.Path().joinpath("/etc/vimde/" + app)
     app_local = pathlib.Path.home().joinpath("." + app)
 
-    return shutil.copy(app_global, app_local)
+    copied = shutil.copy(app_global, app_local)
+    if app == "vimderc":
+        use_local_plugins(app_local)
+
+    return copied
+
+
+def use_local_plugins(vimderc):
+    """
+    Point Vundle to the plugins in the user home directory.  The global
+    ones are not writable, so users could not update them.
+    """
+    config = vimderc.read_text(encoding="utf-8")
+    config = config.replace("call vundle#begin('/usr/share/vimde/bundle')",
+                            "call vundle#begin('~/.vimde/bundle')")
+    vimderc.write_text(config, encoding="utf-8")
 
 
 def install_plugins(update=False):
